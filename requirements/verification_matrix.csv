@@ -1,0 +1,21 @@
+Req_ID,Category,Parameter,Target_Value,Units,Condition,Status,Measured_Sim_Result
+REQ-01,Input,Input_Range_M1,10,mVpk,Gain=10 (+/-100 mV out),PASS,Verified across 27 Vcm x Vid corners (-0.5/0/+0.5V) and P10 G20x0.5 (Vo1=0.600V Vo2=0.400V Vout=100.002mV)
+REQ-02,Input,Input_Range_M2,1,mVpk,Gain=100 (+/-100 mV out),PASS,Verified across 27 Vcm x Vid corners (-0.5/0/+0.5V): -99.97 to +100.09 mV; max RTI err 1.18 uV
+REQ-03,Input,Input_Range_M3,100,uVpk,Gain=1000 (+/-100 mV out),PASS,Verified across 27 Vcm x Vid corners (-99.90 to +100.10 mV, max RTI err 0.20 uV); 100x overload recovers in 1.69-1.71 us
+REQ-04,Input,Zin_per_input,>=10,MOhm,DC to passband (Zin_dm and Zin_cm),FAIL,Active guard restores 30pF coax to 72.0 GOhm @1Hz & 78.0 MOhm @1kHz PASS; chip Ccm=2pF drops Zin_cm to 4.06 MOhm @20kHz & 76.5 kOhm @1MHz (FAIL HF; >10MHz requires <16fF)
+REQ-05,Input,Common_Mode_Range,+/-0.5,V,Verify op-amp ICMR on +/-5V rails,PASS,All 27 corners pass OPA211 ICMR [-3.0,+3.0]V (6x margin); OPA828 narrower [-2.5,+1.5]V rejected
+REQ-06,Gain,Mode1_Gain,10,V/V,20 dB nominal,PASS,Phase 10 Opt (G1=20 x G2=0.5): 9.9994 V/V (-0.006% err; RG=52.5263 Ohm, 2k:1k foil); Complete w/ 80mR relay: 9.9850
+REQ-07,Gain,Mode2_Gain,100,V/V,40 dB nominal,PASS,Opt (G1=20 x G2=5): 99.9865 V/V (-0.014% err; RG=52.5263 Ohm; LT5400-6); Complete w/ 80mR relay: 99.8468
+REQ-08,Gain,Mode3_Gain,1000,V/V,60 dB nominal,PASS,Opt (G1=100 x G2=10): 999.4978 V/V (Qucs 999.544); w/ 80mR relay 991.74 (size RG3=10.0008 Ohm on PCB to compensate)
+REQ-09,Gain,Gain_Error_Post_Cal,<=0.1,%,After calibration (0-50C),PASS,P10 Mode1 G20x0.5 N=1000 MC: [-0.032%, +0.022%] 100.0% yield uncal (foil); G=1000 post-cal 0-50C 5ppm/C R drift +/-0.024%
+REQ-10,Bandwidth,BW_Gain10,>=1.0,MHz,-3 dB and +/-0.5 dB flatness,PASS,Phase 10 G20x0.5 Complete AFE: f_-3dB = 5.32 MHz; f_+/-0.5dB = 2.12 MHz (Qucs-S: 5.02-5.26 MHz)
+REQ-11,Bandwidth,BW_Gain100,>=500,kHz,-3 dB and +/-0.5 dB flatness,PASS,Phase 10 G20x5 Complete AFE: f_-3dB = 7.10 MHz; f_+/-0.5dB = 2.38 MHz
+REQ-12,Bandwidth,BW_Gain1000,>=100,kHz,-3 dB and +/-0.5 dB flatness,PASS,Phase 10 G100x10 Complete AFE: f_-3dB = 893.0 kHz (Qucs-S 872.6 kHz); f_+/-0.5dB = 299.1 kHz
+REQ-13,Noise,Input_Noise_Density_1kHz,<=5.0,nV/rtHz,At 1 kHz RTI (Rs=100 Ohm nominal),PASS,P10 Complete OPA211 (Rs=100): 2.608/2.462/2.297 nV/rtHz; OPA828/Mixed FAIL (5.82-6.05); Rs=10k thermal floor 12.88 (>5.0 impossible, OPA211 17.85)
+REQ-14,Noise,Integrated_Input_Noise,<=10.0,uVrms,0.1 Hz to 1 MHz RTI,PASS,P10 Complete w/ DAC8830+OPA189: 2.590 / 2.440 / 2.273 uVrms (0.1Hz-1MHz)
+REQ-15,Accuracy,Input_Referred_Offset,<=50,uV,Total RTI offset,PASS,PASS w/ Integrated DAC8830+ADR4525+OPA2189 (N=100/mode): Closed-loop max 0.50/3.30/0.16 uV @25C & 33.7/38.4/31.4 uV @50C (100% yield); Uncal FAILS (56-65% yield)
+REQ-16,Linearity,THD,<=0.1,%,Full-scale +/-100 mV out @10kHz,NOT VERIFIED,Behavioral GWL macromodel shows <0.001% linear distortion but lacks transistor Class-AB crossover and resistor VCR nonlinearities
+REQ-17,CMRR,CMRR_DC,>=100,dB,Realistic resistor mismatch,PASS,P10 Mode1 G20x0.5 N=1000 MC: 100.0% yield across all grades (std 0.01% min 101.41 dB; LT5400A 0.005% min 108.83 dB; 0.002% foil min 116.98 dB); G=1000 min 133.57 dB
+REQ-18,CMRR,CMRR_20kHz,>=80,dB,Realistic resistor mismatch & parasitics,PASS,P10 G20x0.5 N=1000 MC: 100.0% yield (min 101.4-116.9 dB); w/ Cdiff=22pF RFI + Rs+/-0.5% 115.05 dB
+REQ-19,CMRR,CMRR_1MHz,>=60,dB,Realistic resistor mismatch & parasitics,PASS,P10 G20x0.5 N=1000 MC: 100.0% yield (min 92.59-94.52 dB); Cdiff=22pF RFI preserves 95.59 dB (vs 75.24 dB w/ 4.7pF Ccm mismatch)
+REQ-20,Temp,Operating_Temp_Range,0 to 50,degC,Characterize at 0 25 50 degC,NOT VERIFIED,SPICE .LIB models only 1 VOS_DRIFT line vs TEMP (BW frozen); resistor TC & ADR4525/pair drift modeled but silicon Ib(T)/GBW(T)/CMRR(T) unmodeled

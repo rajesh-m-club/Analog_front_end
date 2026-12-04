@@ -1,0 +1,13 @@
+Check_ID,Category,Inspection_Item,Quantitative_Criterion,Verification_Method_in_CAD
+CHK-01,Rails_and_Headroom,OPA189/OPA211 analog supply rails vs AD5542A VDD,Op-amps on +/-12V (or >=+/-5.5V) and AD5542A on dedicated +5.0V LDO,Schematic ERC & net class check
+CHK-02,Input_Guard_Ring,Driven SHLD_GUARD ring completely surrounds INP_F and INN_F on L1 & L2,Zero soldermask overlap gaps; zero AGND/CHASSIS flood inside guard keepout,Visual Gerber + Zone Clearance DRC
+CHK-03,Connector_Separation,Triaxial connector separates IN signal / SHLD_GUARD / CHASSIS_GND,No chassis bond to AGND at input connector; star chassis bond at enclosure stud,Schematic net tie + 3D CAD check
+CHK-04,Input_Symmetry,Differential INP/INN trace length & pad symmetry from Triax to U1/U2,Length delta <= 0.2 mm; C_cm asymmetry <= 0.2 pF,KiCad diff-pair length & 2D field solver
+CHK-05,Stage2_Stray,L2 ground plane cutout under U3 INV3/NON3 and Rf1/Rf2 pads,Estimated C_fb_stray = 0.35-0.50 pF matched <= 0.15 pF; Cf_disc=1.8pF in M2,Stackup parasitic calc & polygon rule
+CHK-06,Output_Cap_Guard,VOUT load capacitance budget or R_out_iso placement,Direct trace to ADC buffer <= 50 pF OR series 22R/49.9R iso resistor populated for external BNC,Net capacitance budget & schematic BOM opt
+CHK-07,Kelvin_Steering,K1..K4 relays wire ONLY U1/U2 INV pins to nA/nD or nB/nC taps,Zero relays in main RG feedback loop; symmetric Kelvin taps around RG3,Manual schematic trace & netlist check
+CHK-08,Relay_Thermal_EMF,Reed relay coil placement & symmetric thermal orientation,Relays >= 15 mm from INP/INN inputs; orthogonal thermal axis; coil diodes fitted,Placement overlay review
+CHK-09,Bipolar_Cal_Zone,AD5542A Kelvin REFF/REFS + WIMA 1uF film cap + 10k LPF placement,Zero X7R ceramics at C_LPF; SPI lines >= 5 mm away from V_LPF_NODE,BOM audit + PCB Zone separation check
+CHK-10,Power_Decoupling,Local 100nF C0G/X7R bypass caps on VCC/VEE of every OPA211/OPA189,<= 2.0 mm trace to pin + twin ground vias per cap,Placement inspection
+CHK-11,Grounding_Star,Partitioned AGND / PGND / DGND / CHASSIS_GND single-point returns,Relay coil & SPI currents do not cross U1/U2 input or Stage-2 AGND return,Return-path highlight trace
+CHK-12,BOM_Integrity,Deprecated EOL parts replaced; non-E96 resistors synthesized,No ECPU1C105MA5; 21.01R & 10.505R use series/parallel E96 0.05% or custom foil; LT5400 EP tied to GND,BOM + footprint pinout verification

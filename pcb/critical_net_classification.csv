@@ -1,0 +1,18 @@
+Net_Name,Classification,Subsystem,Max_Length_mm,Trace_Width_mm,Clearance_Gap_mm,Plane_Rule,Symmetry_Matching_Rule,Critical_Electrical_Reason
+INP_EXT,High-Z_Input,Connector->Rp_p,12.0,0.20,0.50,Remove GND on top & L2; Guard L1+L2 below,Match INN_EXT <=0.2mm / <=0.1pF,Every 1pF asymmetry cuts 1MHz CMRR ~10dB; guard reduces Ccm to <=3.5pF
+INN_EXT,High-Z_Input,Connector->Rp_n,12.0,0.20,0.50,Remove GND on top & L2; Guard L1+L2 below,Match INP_EXT <=0.2mm / <=0.1pF,Differential return & Ccm balance required up to 1MHz
+INP_F,High-Z_Input,Rp_p->U1_INP,8.0,0.20,0.50,Guard L2 beneath; soldermask keepout opt,Match INN_F <=0.1pF,1G bias node vulnerable to flux leakage & ESD/TMUX stub cap
+INN_F,High-Z_Input,Rp_n->U2_INP,8.0,0.20,0.50,Guard L2 beneath; soldermask keepout opt,Match INP_F <=0.1pF,Prevents ib/leakage offset and HF CM->DM conversion
+SHLD_GUARD,Driven_Guard,R_giso->Triax+Rings,25.0,0.30,0.40,Continuous ring on L1/L2 around INP/INN only,Isolate from CHASSIS_GND & AGND,Bootstrapped shield driven at Vcm; <=47R R_giso prevents RF bounce
+MID_CM,Guard_Sense,VO1/VO2->X_GUARD,15.0,0.20,0.30,Keep away from INP/INN & clock lines,Match R_sum1/2 placement,Carries C_gbw=470pF bandwidth-limit node (69.3kHz)
+INV1_K,Sensitive_Feedback,U1_INV->KelvinRelays,10.0,0.20,0.35,Cut AGND beneath pad if Cin>1pF,Minimize trace area (<1.5pF),Kelvin relay sense node: <1.5pF avoids Stage-1 peaking
+INV2_K,Sensitive_Feedback,U2_INV->KelvinRelays,10.0,0.20,0.35,Cut AGND beneath pad if Cin>1pF,Match INV1_K length,Kelvin relay sense node: balanced CM delay
+NA_NB_NC_ND,Kelvin_Gain_Ladder,R1a-Rtap-RG3-Rtap-R1b,12.0,0.40,0.25,Keep solid AGND on L2 (shields ladder),Symmetric center around RG3,Carries loop feedback current; short wide copper minimizes R_trace
+INV3,Sensitive_Feedback,U3_INV->Rin1/Rf1/Cf1,6.0,0.20,0.30,L2 GND cutout directly under U3 Pin2 pad,Match NON3 stray <=0.15pF,Mode 2 Cf1_tot=2.2pF very sensitive to pad stray (>0.8pF shifts pole)
+NON3,Sensitive_Feedback,U3_INP->Rin2/Rf2/Cf2,6.0,0.20,0.30,L2 GND cutout directly under U3 Pin3 pad,Match INV3 stray <=0.15pF,Matched Cf1=Cf2 symmetry keeps 1MHz CMRR >80dB
+V_LPF_NODE,Calibration_HiZ,R_lpf->C_lpf->U_CAL,8.0,0.25,0.40,Guard w/ clean AGND; low-leakage area,Keep away from digital SPI lines,10k/1uF film LPF node; digital crosstalk injects nV noise
+REF_BUF,Calibration_Ref,U_CAL->Rf2_Stage2,12.0,0.35,0.30,Over clean AGND on L2,Star return to Stage-2 AGND,Drives Stage-2 positive divider arm directly
+VOUT,Output_Signal,U3_OUT->ADC/R_out_iso,15.0,0.30,0.30,Over solid AGND; keep <50pF unisolated,Add optional 22R/49.9R footprint,Unisolated >250pF Cload causes OPA211 oscillation!
+VCC_12V_VEE_12V,Power_Analog,LT3045/3094->OpAmps,Local,0.50,0.25,Pour/bus + 100nF X7R <=2mm of each IC pin,Twin vias to PGND,Ultra-low-noise rails giving >6V OPA189 REFBUF headroom
+VDD_DAC_5V,Power_Mixed,LT3045_5V->AD5542A,Local,0.40,0.25,Split return tied at Star AGND/DGND under DAC,Isolate from INP/INN zone,Dedicated +5.0V DAC rail prevents >5.5V overvoltage on AD5542A
+RLY_COIL_5V,Relay_Control,MCU/Driver->K1..K4,Routed Edge,0.30,0.50,Return to PGND/DGND (NEVER Sensor AGND!),Keep >15mm from INP/INN,Coil flyback & current spikes kept off precision AGND
