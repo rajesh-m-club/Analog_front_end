@@ -1,0 +1,2 @@
+Config,N,XU_CAL_PM_deg,XU_CAL_UGF_MHz,DC_Min_dB,DC_Mean_dB,20kHz_Min_dB,20kHz_Mean_dB,1MHz_Min_dB,1MHz_Mean_dB,Yield_DC_ge100_pct,Yield_20k_ge80_pct,Yield_1M_ge60_pct
+G10_Fixed_REF_BUF_DualFB_22uF_Foil0p005,500,40.88,0.19,108.59,124.17,95.29,98.17,57.7,74.59,100.0,100.0,99.8

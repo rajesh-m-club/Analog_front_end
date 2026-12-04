@@ -1,0 +1,3 @@
+Scenario,Spur_VOUT_1kHz_uV,Spur_VOUT_100kHz_uV,Spur_VOUT_1MHz_uV,Spur_VOUT_10MHz_uV,Peak_Spur_RTI_uV
+Shared_Uncoupled_5V_50mV,11250.2348,10733.9709,2598.8921,9.2054,1138.5782
+Star_Isolated_5V_w_10k_1uF_LPF,6.5852,0.0719,0.0086,0.0,44.8955

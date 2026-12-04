@@ -1,0 +1,5 @@
+Mode,Cload_pF,Rload_Ohm,Indiv_Min_PM_deg,Lam1_PM_deg,Lam1_GM_dB,Lam2_PM_deg,Lam2_GM_dB,MIMO_Sens_Peak_dB,Min_Vector_Margin,Guaranteed_Multiloop_PM_deg,Max_Coupling_Ratio_gt100kHz,Net_CW_Encirclements_det,Net_CW_Encirclements_lam1,Net_CW_Encirclements_lam2,Bode_Det_Mag_Diff_pct,Bode_Det_Phase_Diff_deg,Nyquist_Stable
+G10,50,2000,64.28,64.49,,64.7,15.48,2.491,0.7525,44.2,0.00078,-0.0683,0.018,-0.0863,1.0849,0.4459,True
+G100,50,2000,64.92,77.84,,64.97,15.48,2.482,0.7524,44.2,0.00243,-0.0836,0.0028,-0.0863,1.6284,0.4774,True
+G1000_Ref,50,2000,90.95,90.95,,,,0.681,0.9246,55.07,0.0,0.0039,0.0039,0.0,0.0,0.0,True
+G1000_WithU4,50,2000,64.92,97.67,,64.95,15.48,2.481,0.7524,44.2,0.00395,-0.083,0.0034,-0.0863,1.6235,0.4632,True

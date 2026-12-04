@@ -1,0 +1,11 @@
+Cload_pF,Method,UGF_MHz,PM_deg,GM_dB
+50,1_IsoS2_Phase13_Lbrk,24.222,68.5,
+50,2_IsoS2_BidirMB,22.089,45.39,
+500,1_IsoS2_Phase13_Lbrk,18.654,79.48,
+500,2_IsoS2_BidirMB,11.725,12.4,
+1000,1_IsoS2_Phase13_Lbrk,20.291,90.59,
+1000,2_IsoS2_BidirMB,8.916,16.67,
+50,3_IntegAFE_G10_Lbrk,24.755,64.72,
+50,4_IntegAFE_G10_BidirMB,22.4,41.85,
+500,4_IntegAFE_G10_BidirMB,11.801,11.46,
+1000,4_IntegAFE_G10_BidirMB,8.964,16.37,

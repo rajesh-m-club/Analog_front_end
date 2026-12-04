@@ -1,0 +1,6 @@
+Dataset,Expected_Rows,Actual_Rows,Group_Counts,NaNs,Infs,Sample_IDs_0_to_N_Complete,Audit_Pass
+task03_cmrr_mc_raw.csv,5000,5000,"{'G1000_Ref_LT5400A': 1000, 'G1000_WithU4_LT5400A': 1000, 'G100_Task02_LT5400A': 1000, 'G10_Task02_Foil0p005': 1000, 'G10_Task02_LT5400A': 1000}",0,0,True,True
+task03_tolerance_mc_raw.csv,4000,4000,"{'G10': 1000, 'G100': 1000, 'G1000_Ref': 1000, 'G1000_WithU4': 1000}",0,0,True,True
+task03_cload_sweep.csv,52,52,"{'G10': 13, 'G100': 13, 'G1000_Ref': 13, 'G1000_WithU4': 13}",0,0,True,True
+task03_rload_sweep.csv,40,40,"{'G10': 10, 'G100': 10, 'G1000_Ref': 10, 'G1000_WithU4': 10}",0,0,True,True
+task03_headroom.csv,256,256,"{'G10': 64, 'G100': 64, 'G1000_Ref': 64, 'G1000_WithU4': 64}",0,0,True,True

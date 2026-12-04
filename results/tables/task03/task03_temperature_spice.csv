@@ -1,0 +1,13 @@
+Mode,Temp_C,SPICE_VOUT_DC_mV,SPICE_RTI_Vos_uV,SPICE_DC_Gain_VV,SPICE_BW_3dB_kHz,Model_Note
+G10,0,0.0445,4.447,9.99944,3168.96,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G10,25,0.0615,6.149,9.99944,3168.96,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G10,50,0.0785,7.851,9.99944,3168.96,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G100,0,0.0337,0.337,99.99324,2824.3,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G100,25,0.0676,0.676,99.99324,2824.3,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G100,50,0.1015,1.015,99.99324,2824.3,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G1000_Ref,0,0.0813,0.081,999.53747,843.02,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G1000_Ref,25,0.1227,0.123,999.53747,843.02,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G1000_Ref,50,0.1641,0.164,999.53747,843.02,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G1000_WithU4,0,0.1107,0.111,999.54507,795.85,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G1000_WithU4,25,0.1633,0.163,999.54507,795.85,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp
+G1000_WithU4,50,0.2159,0.216,999.54507,795.85,Static Vos*(T-27) only; Ib/GBW/R/C constant in SPICE .temp

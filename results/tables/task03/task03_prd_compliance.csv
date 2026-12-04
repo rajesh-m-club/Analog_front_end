@@ -1,0 +1,22 @@
+Req_ID,Requirement,PRD_Target,Task03_Verified_Result,Evidence_Class,Status
+REQ-01,Mode 1 Input Voltage Range (G=10),+/-10 mVpk (100 mVpk FS w/ headroom),"+/-12V U4 clips +8.500V (-5.56% err @ +9V), linear to +/-8.0V (-0.045%); +/-15V linear to +/-10.0V (-0.007%)",SIMULATED (Task 03),CONDITIONAL PASS (+/-8V FS on +/-12V; +/-9-10V needs +/-15V)
+REQ-02,Mode 2 Input Voltage Range (G=100),+/-1 mVpk (10 mVpk FS),"+/-12V U4 clips +8.500V (-5.56% err @ +9V), linear to +/-8.0V (-0.045%); +/-15V linear to +/-10.0V (-0.007%)",SIMULATED (Task 03),CONDITIONAL PASS (+/-8V FS on +/-12V; +/-9-10V needs +/-15V)
+REQ-03,Mode 3 Input Voltage Range (G=1000) & Overload,+/-100 uVpk nominal; >=10 mV overload recovery,"G1000_Ref linear +/-9.0V (-0.077%) on +/-12V; G1000_WithU4 clips +8.50V on +/-12V, passes +/-10V on +/-15V",SIMULATED (Task 03),PASS (G1000_Ref @ +/-12V) / CONDITIONAL (WithU4 needs +/-15V)
+REQ-04,Per-Input Impedance (DM & CM),>= 10 MOhm from DC across measurement BW,"OPA211 Guarded Bare: CM 43.4 GOhm@1Hz, 45.5 M@1k, 2.28 M@20k, 45.5 k@1M; DM(22pF): 3.03 M@1k, 30.3 k@100k. OPA828 Bare die: 177 k@100k",SIMULATED (Phase 12 baseline preserved),FAIL
+REQ-05,Input Common-Mode Voltage Range,+/-0.5 V DC + AC,Linear operation preserved; Guard_CM_Peak = 0.000 dB across M1-M3; Vout_CM < 31 uV @0.1V,SIMULATED (Phase 12 baseline preserved),PASS
+REQ-06,Mode 1 Voltage Gain,10.00 V/V +/- 0.1% (20 dB),"G=9.99944 (-0.0056% nom); N=1000 MC [-0.0546, +0.06]% (100.0% yield)",SIMULATED (Task 03),PASS
+REQ-07,Mode 2 Voltage Gain,100.0 V/V +/- 0.1% (40 dB),"G=99.99324 (-0.0068% nom); N=1000 MC [-0.0588, +0.059]% (100.0% yield)",SIMULATED (Task 03),PASS
+REQ-08,Mode 3 Voltage Gain,1000 V/V +/- 0.1% (60 dB),"G1000_Ref=999.53754 (-0.0462%); G1000_WithU4=999.54514; Pre-Cal MC [-0.1421, +0.043]% (98.4% <=0.1%)",SIMULATED (Task 03),PASS (100% Post-Cal)
+REQ-09,Post-Calibrated Gain Error (0-50C),<= 0.1% across 0-50C,Kelvin Tap Steering invariant; 0-50C R/C/GBW physical drift requires Rev 1 lab char; MC @ 25C 100% G10/G100,SIMULATED + DATASHEET,CONDITIONAL PASS (Hardware 0-50C test required)
+REQ-10,Mode 1 Bandwidth (G=10),>= 1.0 MHz (-3 dB & +/-0.5 dB target),"G10 BW_-3dB=3139.1kHz, BW_+-0.5dB=1247.6kHz (N=1000 min 1192.7kHz, 100% >=1M)",SIMULATED (Task 03),PASS
+REQ-11,Mode 2 Bandwidth (G=100),>= 500 kHz (-3 dB & +/-0.5 dB),"G100 BW_-3dB=2797.2kHz, BW_+-0.5dB=1111.7kHz (N=1000 min 1089.3kHz, 100% >=500k)",SIMULATED (Task 03),PASS
+REQ-12,Mode 3 Bandwidth (G=1000),>= 100 kHz (-3 dB & +/-0.5 dB),"G1000_Ref BW_-3dB=817.4kHz, BW_+-0.5dB=289.5kHz (MC min 285.9kHz, 100% >=100k)",SIMULATED (Task 03),PASS
+REQ-13,Input-Referred Noise Density @ 1 kHz,<= 5.0 nV/rtHz,"Rs=100: G10=2.732, G100=2.464, G1000=2.299 nV/rtHz; Rs=10k=17.933 nV/rtHz",SIMULATED (Task 03),PASS @ Rs<=100 / FAIL @ Rs=10k (Physical Limit)
+REQ-14,Integrated Input Noise (0.1 Hz - 1 MHz),<= 10.0 uVrms RTI,"0.1-1MHz RTI: G10=2.717 uV (BW3: 4.835 uV), G100=2.441 uV, G1000=2.275 uV",SIMULATED (Task 03),PASS
+REQ-15,Input-Referred DC Offset (Calibrated),<= 50 uV RTI,"Uncalibrated U4 adds +4.15uV RTI (G10 Vos_Out=0.0628mV = 6.285uV RTI), nulled by +/-312mV AD5542A",SIMULATED (Task 03),PASS @ 25C (0-50C periodic auto-zero)
+REQ-16,Total Harmonic Distortion (THD),<= 0.1% (FS @ 10 kHz),Confirmed OPAX211/828/189 SPICE models exclude nonlinear THD/crossover physics,DATASHEET-SUPPORTED ONLY,NOT VERIFIED IN SPICE
+REQ-17,DC Common-Mode Rejection Ratio,>= 100 dB,"N=1000 MC min: G10_Foil=108.98dB (100.0%), G10_LT5400A=101.66dB (100.0%), G100=113.44dB, G1000=132.63dB",SIMULATED (Task 03),PASS (100% Yield >=100dB)
+REQ-18,AC CMRR at 20 kHz,>= 80 dB,"N=1000 20kHz MC min: G10_Foil=101.31dB (100.0%), G10_LT5400A=98.87dB, G100=103.2dB, G1000=103.87dB",SIMULATED (Task 03),PASS (100% Yield >=80dB)
+REQ-19,AC CMRR at 1 MHz,>= 60 dB,"N=1000 1MHz MC min/mean: G10=53.12/58.71dB (25.8%), G100=59.56dB (99.9%), G1000=63.04dB (100%)",SIMULATED (Task 03),FAILS G10 @ 1MHz w/ 50pF coax+Rs tol (58.7dB mean) / PASSES G100 & G1000
+REQ-20,Operating Temperature Range,0 degC to 50 degC,SPICE .temp 0-50C alters linear Vos(T) only; WC GBW+-20% corners pass >=55.8deg (U4 modes) while G1000_Ref hits 41.9deg@1nF,SIMULATED CORNERS + DATASHEET,NOT VERIFIED IN SPICE (Bench 0-50C chamber reqd)
+AUDIT-STAB,Stage-2 & Active Guard Loop Stability,"PM >= 45 deg, Peaking <= 2 dB (10 pF - 1 nF shield)","MIMO 2-port L(s): G10/G100 Min PM=56.9/57.0deg (Ms<=2.60dB, 0 encirc) to 1nF; G1000_Ref=41.9deg WC vs G1000_WithU4=56.0deg",SIMULATED (Task 03),PASS (U4 modes 10p-1nF) / MARGINAL (G1000_Ref WC 1nF)

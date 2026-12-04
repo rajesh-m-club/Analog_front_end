@@ -1,0 +1,5 @@
+Mode,Sweep_Range,det_End_Real,det_End_Imag,Raw_dTheta_det_deg,Net_CW_Encirc_det,Net_CW_Encirc_lam1,Net_CW_Encirc_lam2,OpenLoop_RHP_Poles,Closed_Loop_Stable_Exact
+G10,1 Hz .. 10 GHz,0.99985,2e-05,13.84,-0.0769,-0.0076,-0.0693,0,True
+G100,1 Hz .. 10 GHz,0.99992,1e-05,14.4,-0.08,-0.0107,-0.0693,0,True
+G1000_Ref,1 Hz .. 10 GHz,0.99992,1e-05,0.89,-0.005,-0.005,0.0,0,True
+G1000_WithU4,1 Hz .. 10 GHz,0.99992,1e-05,14.33,-0.0796,-0.0103,-0.0693,0,True
