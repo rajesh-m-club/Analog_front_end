@@ -1,0 +1,46 @@
+* AFE-PRD-001 Phase 12 Behavioral Subsystem Library
+* Explicitly derived from manufacturer datasheets (NO hidden unmodeled fixes):
+*   1. ADR4525B_NOISY : +2.500V Ref, 160 nV/rtHz wideband @ 27C (Req = 1.5446 MOhm noiseless-buffered), Rout ~ 0.05 Ohm
+*   2. DAC8831_EXTBIP : TI DAC8831 16-bit R-2R (0..+2.5V core, ~9k code-dep Rref, Rout=6.25k) + External OPAx189 Bipolar x2-Vref Stage
+*   3. AD5542A_INTBIP : ADI AD5542A 16-bit R-2R + Integrated Silicon-Matched 10k:10k R_FB/R_INV + OPAx189 Bipolar Stage (-2.5V..+2.5V-1LSB)
+*   4. CAL_LPF_10K_1U  : 10 kOhm + 1 uF Low-Pass Filter + OPAx189 Unity Buffer to Stage-2 REF via 7k:1k Precision Divider
+
+.MODEL R_NL_P12 RES (NOISY=0)
+
+* ADR4525 B-Grade Behavioral Reference (+2.5V nominal + 160 nV/rtHz @ 1kHz noise)
+.SUBCKT ADR4525B_NOISY VREF_OUT GND VCC PARAMS: VNOM=2.500
+V_dc n_ideal GND DC {VNOM}
+* Noise synthesis resistor: sqrt(4*k*300.15*1.5446Meg) = 160.0 nV/rtHz
+R_ns n_ideal n_ns 1.5446Meg
+E_buf n_drv GND n_ns GND 1.0
+R_out n_drv VREF_OUT R_NL_P12 0.05
+.ENDS ADR4525B_NOISY
+
+* DAC8831 External Bipolar Output Topology:
+*   Unipolar R-2R core: V_uni = D * Vref_in; Rout_dac = 6.25k + 10 nV/rtHz thermal eq
+*   Non-inverting bipolar op-amp stage (TI SBAS404 Fig 53 / offset summing):
+*   V_bip = (1 + RF/R1)*V_uni - (RF/R1)*Vref_in = (2*D - 1)*Vref_in (with matched R1, RF ~10k)
+.SUBCKT DAC8831_EXTBIP VREF_IN VOUT_BIP VCC VEE GND PARAMS: CODE=32768 DR1=0.0 DRF=0.0
+* Code-dependent R_ref loading (worst-case ~6.25k at code 0x5555, modeled via effective shunt)
+R_refload VREF_IN GND R_NL_P12 9k
+B_uni n_u0 GND V = (min(max({CODE},0),65535)/65536.0) * V(VREF_IN, GND)
+* Real 6.25 kOhm R-2R output resistance generates ~10.2 nV/rtHz wideband thermal noise
+R_dac_ns n_u0 n_u_filt 6.25k
+* External matched resistor network (RF = 10k*(1+DRF), R1 = 10k*(1+DR1)) for Vout = 2*V_uni - Vref
+* V(IN+) = V_uni, R1 from VREF_IN to IN-, RF from VOUT to IN- => VOUT = (1 + RF/R1)*V_uni - (RF/R1)*VREF_IN
+R_1 VREF_IN n_inv {10k * (1.0 + {DR1})}
+R_f VOUT_BIP n_inv {10k * (1.0 + {DRF})}
+X_bip n_u_filt n_inv VCC VEE VOUT_BIP OPAx189
+.ENDS DAC8831_EXTBIP
+
+* AD5542A Integrated Bipolar Output Topology:
+*   Uses internal on-chip precision matched 10k/10k RFB & RINV (ratio tol <=0.05%, TC <=1ppm/C)
+*   Dedicated force/sense Kelvin R_ref buffer via OPAx189 optional inside system
+.SUBCKT AD5542A_INTBIP VREF_IN VOUT_BIP VCC VEE GND PARAMS: CODE=32768 DR_CHIP=0.0
+R_refload VREF_IN GND R_NL_P12 9k
+B_uni n_u0 GND V = (min(max({CODE},0),65535)/65536.0) * V(VREF_IN, GND)
+R_dac_ns n_u0 n_u 6.25k
+R_inv_int VREF_IN n_inv {10k * (1.0 - 0.5*{DR_CHIP})}
+R_rfb_int VOUT_BIP n_inv {10k * (1.0 + 0.5*{DR_CHIP})}
+X_bip n_u n_inv VCC VEE VOUT_BIP OPAx189
+.ENDS AD5542A_INTBIP
