@@ -1,8 +1,44 @@
-# Qucs-S Schematics Baseline & Task 04 ECO Mapping
+# AFE-PRD-001 — Finalized Rev 1 (Option B + Task 04) Qucs-S Schematics
 
-The three Qucs-S `.sch` schematics in this directory (`phase14_task02_afe_G10.sch`, `phase14_task02_afe_G100.sch`, `phase14_task02_afe_G1000.sch`) are the exact unmodified graphical Qucs-S 26.1.1 sources from Phase 14 Task 02, accompanied by symbol wrappers under `lib/`.
+The three Qucs-S 26.1.1 `.sch` schematics in this directory implement the finalized **Option B + Task 04 Rev 1** architecture directly (replacing the earlier Task 02 baseline schematics):
 
-To reflect the finalized **Option B + Task 04** architecture (`design/netlists/final_optionB_14p5V/phase14_final_optionB_afe_{G10,G100,G1000}.cir`), apply these three frozen Rev 1 deltas when transferring schematics into PCB CAD (KiCad / Altium):
-1. **Unify `U4` Buffer in `G1000`:** Insert the identical `R_u4_pre = 1.5 kΩ`, `C_u4_pre = 22 pF`, `XU4 = OPA828`, `C_u4_fb = 22 pF`, `R_u4_fb = 1.5 kΩ`, `R_out_iso = 15 Ω` stage (`G1000_WithU4`, matching `G10` & `G100`).
-2. **Analog Op-Amp Supply Upgrade:** Change `VCC_SRC / VEE_SRC` from `±12.0 V` to **`±14.5 V`** (`LT3045 / LT3094` + `1 Ω / 2.2 µF` star dampers; `AD5542A/ADR4525B` remain on isolated `+5.0 V`).
-3. **`REF_BUF` `1 MHz` CMRR Fix:** Add `R_cal_iso = 4.7 Ω`, `R_cal_fb = 1 kΩ`, `C_cal_fb = 47 nF`, `22 µF || 100 nF` bypass around `XU_CAL` (or replace `XU_CAL` with `OPA211`).
+- `phase14_task04_final_optionB_G10.sch` (Gain = `10 V/V`, `Rin = 2 kΩ`, `Rf = 1 kΩ`, `Cf = 18 pF`)
+- `phase14_task04_final_optionB_G100.sch` (Gain = `100 V/V`, `Rin = 1 kΩ`, `Rf = 5 kΩ`, `Cf = 4.7 pF`)
+- `phase14_task04_final_optionB_G1000.sch` (Gain = `1000 V/V`, inner Kelvin taps, `Rin = 500 Ω`, `Rf = 5 kΩ`, `Cf = 4.7 pF`)
+
+Subcircuit symbols and wrappers (`OPAx211_wrap.sch`, `OPAx828_wrap.sch`, `OPAx189_wrap.sch`, `LT5400_6_wrap.sch`) are stored under `lib/`.
+
+---
+
+## Implemented Rev 1 (Option B + Task 04) Architecture
+
+All three gain modes include the complete frozen Rev 1 engineering updates matching `design/netlists/final_optionB_14p5V/phase14_final_optionB_afe_{G10,G100,G1000}.cir`:
+
+1. **Unified Stage 3 Composite Output Buffer (`U4 OPA828`) Across All Gains (`G10, G100, G1000`):**
+   - Pre-filter: `R_u4_pre = 1.5 kΩ`, `C_u4_pre = 22 pF`
+   - Buffer & dual-feedback loop: `XU4 = OPA828`, `C_u4_fb = 22 pF` (to `U4_OUT`), `R_u4_fb = 1.5 kΩ` (to `VOUT`), `R_out_iso = 15 Ω`
+   - Stage 2 subtractor (`U3 OPA211`) closes locally around `U3_OUT` (`Rf1` and `Cf1`).
+2. **Analog Op-Amp Supply Rails (`±14.5 V`):**
+   - `VCC_SRC = +14.5 V` and `VEE_SRC = -14.5 V` (representing `LT3045 / LT3094` post-LDO rails for linear `±10 V` output headroom; `AD5542A / ADR4525B` remain on isolated `+5.0 V` in hardware).
+3. **`REF_BUF` `1 MHz` CMRR Bypass & Dual-Feedback ECO (`U_CAL OPA189`):**
+   - `R_cal_iso = 4.7 Ω`, `C_cal_fb = 47 nF` (to `CAL_DRV`), `R_cal_fb = 1 kΩ` (to `REF_BUF`), and `C_ref_byp1 = 22 µF || C_ref_byp2 = 100 nF` decoupling to `GND`.
+
+---
+
+## Schematic Organization & Running in Qucs-S 26.1.1
+
+Each schematic uses a numbered 10-block modular layout:
+1. Power Supplies & Decoupling (`±14.5 V`)
+2. Reference Buffer & Bipolar Offset Calibration DAC (`U_REFBUF`, `U_BIP`, `U_CAL` with Task 04 ECO)
+3. Differential Input Stimulus (`Vdm` scaled per mode so transient `VOUT` swings `±1 Vpk`)
+4. Source Impedance (`50 Ω`) & ESD/EMI Input Filter
+5. Stage 1: Kelvin-Tap Differential INA (`U1`, `U2 OPA211`)
+6. Stage 2: Differential-to-Single-Ended Subtractor (`U3 OPA211`)
+7. Stage 3: Unified Output Buffer (`U4 OPA828`, `R_out_iso = 15 Ω`) & Test Load (`2 kΩ || 50 pF`)
+8. Active Triaxial Guard Driver (`X_GUARD OPA211`)
+9. Simulation Controllers (`.DC`, `.AC`, `.NOISE`, `.TR`, `<Eqn>`, and `<SPICEINIT>` setting `set ngbehavior=psa` for TI PSpice model compatibility)
+10. Live Simulation Plots & Summary Table (AC Bode Gain/Phase, Transient `VOUT`, DC & Integrated Noise)
+
+### Quick Run Instructions
+1. Ensure local vendor `.LIB` models (`OPAX211.LIB`, `OPAX828.LIB`, `OPAX189.LIB`) are populated per `design/component_models/VENDOR_MODELS_SETUP.md`.
+2. Open any `.sch` file in Qucs-S 26.1.1 and press **`F2`** (`Simulate`) to execute `.DC`, `.AC`, `.NOISE`, and `.TR` and populate the Section 10 diagrams directly on the sheet.
