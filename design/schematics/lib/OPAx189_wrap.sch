@@ -28,7 +28,7 @@
   <Port VCC 1 100 200 -46 -10 0 0 "3" 1 "analog" 0 "v" 0 "" 0>
   <Port VEE 1 280 200 33 -10 1 2 "4" 1 "analog" 0 "v" 0 "" 0>
   <Port OUT 1 100 260 -46 -10 0 0 "5" 1 "analog" 0 "v" 0 "" 0>
-  <SpLib X1 1 190 200 -24 50 0 0 "../../../models/opamp_models/ngspice/OPAX189.LIB" 1 "OPAx189" 1 "auto" 0 "" 0>
+  <SpLib X1 1 190 200 -24 50 0 0 "../../component_models/vendor_local/OPAX189.LIB" 1 "OPAx189" 1 "auto" 0 "" 0>
 </Components>
 <Wires>
   <100 140 160 140 "" 0 0 0 "">

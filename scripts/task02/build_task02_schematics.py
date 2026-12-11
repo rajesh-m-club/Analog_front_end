@@ -13,9 +13,9 @@ import re
 import shutil
 import subprocess
 
-QUCS_S = r"C:\Program Files\Qucs-S\bin\qucs-s.exe"
+QUCS_S = os.environ.get("QUCS_S_EXE", shutil.which("qucs-s") or r"C:\Program Files\Qucs-S\bin\qucs-s.exe")
 NGSPICE = os.environ.get("NGSPICE_BIN", "ngspice_con")
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 T01_SCH = os.path.join(ROOT, "design", "schematics")
 T02_SCH = os.path.join(ROOT, "design", "schematics")
 SIM_DIR = os.path.join(ROOT, "design", "netlists", "task02_baseline")

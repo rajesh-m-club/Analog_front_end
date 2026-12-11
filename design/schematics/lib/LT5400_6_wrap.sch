@@ -36,7 +36,7 @@
   <Port P6 1 280 230 33 -10 1 2 "6" 1 "analog" 0 "v" 0 "" 0>
   <Port P7 1 100 290 -46 -10 0 0 "7" 1 "analog" 0 "v" 0 "" 0>
   <Port P8 1 280 290 33 -10 1 2 "8" 1 "analog" 0 "v" 0 "" 0>
-  <SpLib X1 1 190 200 -24 50 0 0 "../../../models/resistor_models/LT5400.lib" 1 "LT5400-6" 1 "auto" 0 "" 0>
+  <SpLib X1 1 190 200 -24 50 0 0 "../../component_models/vendor_local/LT5400.lib" 1 "LT5400-6" 1 "auto" 0 "" 0>
 </Components>
 <Wires>
   <100 110 160 110 "" 0 0 0 "">

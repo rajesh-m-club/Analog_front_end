@@ -17,7 +17,7 @@ from build_multiloop_testbenches import (
     NGSPICE, ROOT, T03_TAB, ensure_simdir, run_ng, load_task02_netlists, apply_load,
 )
 
-T01_NET = os.path.join(ROOT, "verification", "_sim_work", "task01")
+T01_NET = os.path.join(ROOT, "_sim_work", "task01")
 
 
 def prepare_cm_dm_netlist(txt):

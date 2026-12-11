@@ -1,0 +1,22 @@
+* AFE-PRD-001 Switch Library for Qucs-S 26.1.1 / ngspice-46 (psa mode compatible)
+* Step-selected pure resistance switches: zero local dR/dV derivative at 0V/5V
+* logic levels so Newton-Raphson and dynamic gmin stepping match fixed linear R,
+* while avoiding ngspice-46 XSPICE pswitch AC conductance sign bug.
+* Pin order matches Qucs-S 4-pin SpLib layout:
+*   1 (left-top):  CTL_P
+*   2 (right-top): CONT_A
+*   3 (left-bot):  CTL_N
+*   4 (right-bot): CONT_B
+
+* Improve DC dynamic gmin convergence across 8x TI macromodels + switched resistor branches:
+.options gmin=1e-10 rshunt=1e11
+
+* Standex-Meder SIL05-1A72-71D Reed Relay (Ron = 80 mOhm @ 5V, Roff = 100 MOhm @ 0V, Vt = 2.5 V)
+.SUBCKT SIL05_SW CTL_P CONT_A CTL_N CONT_B
+Rsw CONT_A CONT_B R='v(CTL_P,CTL_N) > 2.5 ? 0.08 : 1.0e8'
+.ENDS SIL05_SW
+
+* TI TMUX6112RTER Precision Analog Switch (Ron = 1.8 Ohm @ 5V, Roff = 100 MOhm @ 0V, Vt = 2.5 V)
+.SUBCKT TMUX6112_SW CTL_P CONT_A CTL_N CONT_B
+Rsw CONT_A CONT_B R='v(CTL_P,CTL_N) > 2.5 ? 1.8 : 1.0e8'
+.ENDS TMUX6112_SW

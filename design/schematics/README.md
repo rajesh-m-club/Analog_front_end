@@ -1,12 +1,17 @@
 # AFE-PRD-001 — Finalized Rev 1 (Option B + Task 04) Qucs-S Schematics
 
-The three Qucs-S 26.1.1 `.sch` schematics in this directory implement the finalized **Option B + Task 04 Rev 1** architecture directly (replacing the earlier Task 02 baseline schematics):
+This directory contains the complete finalized **Option B + Task 04 Rev 1** Qucs-S 26.1.1 schematics:
 
-- `phase14_task04_final_optionB_G10.sch` (Gain = `10 V/V`, `Rin = 2 kΩ`, `Rf = 1 kΩ`, `Cf = 18 pF`)
-- `phase14_task04_final_optionB_G100.sch` (Gain = `100 V/V`, `Rin = 1 kΩ`, `Rf = 5 kΩ`, `Cf = 4.7 pF`)
-- `phase14_task04_final_optionB_G1000.sch` (Gain = `1000 V/V`, inner Kelvin taps, `Rin = 500 Ω`, `Rf = 5 kΩ`, `Cf = 4.7 pF`)
+1. **Unified Switch-Selectable Top-Level Schematic & Modular Hierarchy (`AFE_PRD_001_Rev1_Total.sch`):**
+   - `AFE_PRD_001_Rev1_Total.sch`: Complete electrically connected 7-subsystem AFE integrating differential stimulus/load, input ESD & RFI protection (`TMUX6112` zero-cal shunt), Stage-1 Kelvin-tap INA (`SIL05` reed relay steering), Stage-2 switched subtractor (`LT5400-6` / `0.005%` foil + matched `Cf`), Stage-3 unified `U4 OPA828` dual-feedback output buffer, active triaxial guard (`X_GUARD OPA211`), bipolar offset calibration (`AD5542A` + `ADR4525B` + `OPA189` w/ `REF_BUF` ECO), and power management (`LT3045/LT3094 ±14.5 V` + `+5.0 V`).
+   - `subsystems/`: Seven hierarchical Qucs-S `.sch` sheets (`AFE_Input_Protection_RFI.sch`, `AFE_Stage1_Kelvin_INA.sch`, `AFE_Stage2_Switched_DiffAmp.sch`, `AFE_Stage3_OPA828_Buffer.sch`, `AFE_Active_Guard.sch`, `AFE_Offset_Calibration.sch`, `AFE_Power_Management.sch`).
+2. **Standalone Gain-Mode Simulation Sheets (`phase14_task04_final_optionB_G{10,100,1000}.sch`):**
+   - `phase14_task04_final_optionB_G10.sch` (Gain = `10 V/V`, `Rin = 2 kΩ`, `Rf = 1 kΩ`, `Cf = 18 pF`)
+   - `phase14_task04_final_optionB_G100.sch` (Gain = `100 V/V`, `Rin = 1 kΩ`, `Rf = 5 kΩ`, `Cf = 4.7 pF`)
+   - `phase14_task04_final_optionB_G1000.sch` (Gain = `1000 V/V`, inner Kelvin taps, `Rin = 500 Ω`, `Rf = 5 kΩ`, `Cf = 4.7 pF`)
+   - Schematic PNG exports: [`G10_Sch.png`](G10_Sch.png), [`G100_Sch.png`](G100_Sch.png), [`G1000_Sch.png`](G1000_Sch.png), plus [`../../results/plots/unified/AFE_PRD_001_Rev1_Total_schematic.png`](../../results/plots/unified/AFE_PRD_001_Rev1_Total_schematic.png).
 
-Subcircuit symbols and wrappers (`OPAx211_wrap.sch`, `OPAx828_wrap.sch`, `OPAx189_wrap.sch`, `LT5400_6_wrap.sch`) are stored under `lib/`.
+Subcircuit symbols and SPICE wrappers (`OPAx211_wrap.sch`, `OPAx828_wrap.sch`, `OPAx189_wrap.sch`, `LT5400_6_wrap.sch`, `SIL05_wrap.sch`, `TMUX6112_wrap.sch`) are stored under `lib/`.
 
 ---
 

@@ -14,10 +14,10 @@ import numpy as np
 import pandas as pd
 
 NGSPICE = os.environ.get("NGSPICE_BIN", "ngspice_con")
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-T01_DIR = os.path.join(ROOT, "verification", "_sim_work", "task01")
-TUN_DIR = os.path.join(ROOT, "verification", "_sim_work", "task02", "tune")
-TAB_DIR = os.path.join(ROOT, "verification", "results", "tables", "task02")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+T01_DIR = os.path.join(ROOT, "_sim_work", "task01")
+TUN_DIR = os.path.join(ROOT, "_sim_work", "task02", "tune")
+TAB_DIR = os.path.join(ROOT, "results", "tables", "task02")
 
 os.makedirs(TUN_DIR, exist_ok=True)
 shutil.copy(os.path.join(ROOT, ".spiceinit"), os.path.join(TUN_DIR, ".spiceinit"))

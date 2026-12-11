@@ -14,9 +14,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-T03_SCRIPTS = os.path.join(ROOT, "verification", "scripts", "task03")
-T04_TAB = os.path.join(ROOT, "verification", "results", "tables", "task04")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+T03_SCRIPTS = os.path.join(ROOT, "scripts", "task03")
+T04_TAB = os.path.join(ROOT, "results", "tables", "task04")
 sys.path.insert(0, T03_SCRIPTS)
 
 from build_multiloop_testbenches import (

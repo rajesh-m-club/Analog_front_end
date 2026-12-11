@@ -1,0 +1,27 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated ngspice & Qucs-S simulation scratch / raw waveforms
+_sim_work/
+simulations/
+*.raw
+*.dat
+*.dat.ngspice
+*.log
+*.plot
+*.bak
+*.tmp
+spice4qucs*
+ngspice_*.log
+
+# Proprietary local vendor SPICE libraries (copyright TI / ADI)
+design/component_models/vendor_local/
+
+# IDE & OS clutter
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+Desktop.ini

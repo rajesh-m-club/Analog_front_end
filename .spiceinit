@@ -1,0 +1,2 @@
+* ngspice compatibility settings for TI PSpice Green-Williams-Lis op-amp macromodels
+set ngbehavior=psa

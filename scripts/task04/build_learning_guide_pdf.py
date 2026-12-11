@@ -34,7 +34,7 @@ from reportlab.platypus import (
 )
 from reportlab.platypus.tableofcontents import TableOfContents
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 GUIDE_DIR = os.path.join(ROOT, "documentation", "learning_guide")
 MD_PATH = os.path.join(GUIDE_DIR, "AFE_PRD_001_Complete_Engineering_Learning_Guide.md")
 PDF_PATH = os.path.join(GUIDE_DIR, "AFE_PRD_001_Complete_Engineering_Learning_Guide.pdf")

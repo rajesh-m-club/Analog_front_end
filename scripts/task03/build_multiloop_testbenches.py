@@ -17,11 +17,11 @@ import subprocess
 import numpy as np
 
 NGSPICE = os.environ.get("NGSPICE_BIN", "ngspice_con")
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 T02_NET = os.path.join(ROOT, "design", "netlists", "task02_baseline")
-T02_TAB = os.path.join(ROOT, "verification", "results", "tables", "task02")
-T03_SIM = os.path.join(ROOT, "verification", "_sim_work", "task03")
-T03_TAB = os.path.join(ROOT, "verification", "results", "tables", "task03")
+T02_TAB = os.path.join(ROOT, "results", "tables", "task02")
+T03_SIM = os.path.join(ROOT, "_sim_work", "task03")
+T03_TAB = os.path.join(ROOT, "results", "tables", "task03")
 
 
 def ensure_simdir(subdir):

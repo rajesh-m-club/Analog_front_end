@@ -12,10 +12,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-T03_SIM = os.path.join(ROOT, "verification", "_sim_work", "task03")
-T03_TAB = os.path.join(ROOT, "verification", "results", "tables", "task03")
-T03_PLT = os.path.join(ROOT, "verification", "results", "plots", "task03")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+T03_SIM = os.path.join(ROOT, "_sim_work", "task03")
+T03_TAB = os.path.join(ROOT, "results", "tables", "task03")
+T03_PLT = os.path.join(ROOT, "results", "plots", "task03")
 os.makedirs(T03_PLT, exist_ok=True)
 
 plt.rcParams.update({
